@@ -17,6 +17,17 @@ if (toggle && navLinks) {
   });
 }
 
+// About section "See more" toggle
+document.querySelectorAll('.see-more-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const more = btn.previousElementSibling;
+    const expanding = more.hidden;
+    more.hidden = !expanding;
+    btn.textContent = expanding ? 'See less' : 'See more';
+    btn.setAttribute('aria-expanded', expanding);
+  });
+});
+
 // Class description toggles
 document.querySelectorAll('.class-toggle').forEach(btn => {
   btn.addEventListener('click', () => {
