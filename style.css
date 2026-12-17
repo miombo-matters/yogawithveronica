@@ -299,16 +299,34 @@ h3 { font-size: 1.2rem; font-weight: 500; }
   margin-bottom: 0.2rem;
 }
 .class-location { color: var(--muted); font-size: 0.9rem; }
-.card-badge {
-  position: absolute;
-  top: 1rem; right: 1rem;
+/* Several sessions of one class: time and venue side by side */
+.class-sessions {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1.25rem;
+  align-items: baseline;
+  margin-top: 0.4rem;
+}
+.class-sessions li { display: contents; }
+.class-sessions .class-time { margin-bottom: 0; }
+/* Booking button with a small tag above it */
+.card-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+.cta-badge {
   background: var(--daisy-centre);
   color: #fff;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  padding: 0.2em 0.6em;
+  text-transform: uppercase;
+  padding: 0.2em 0.7em;
   border-radius: var(--radius-pill);
+  white-space: nowrap;
 }
 .class-desc { color: var(--ink); }
 .class-desc-preview { margin-bottom: 0.5rem; }
@@ -330,6 +348,9 @@ h3 { font-size: 1.2rem; font-weight: 500; }
 @media (max-width: 500px) {
   .class-card-header { flex-direction: column; }
   .class-card-header .btn { align-self: flex-start; }
+  .card-cta { align-items: flex-start; }
+  .class-sessions { grid-template-columns: 1fr; gap: 0; }
+  .class-sessions .class-location { margin-bottom: 0.5rem; }
 }
 
 /* ===== BOOK ===== */
@@ -387,6 +408,9 @@ h3 { font-size: 1.2rem; font-weight: 500; }
   background-color: var(--blue-tint) !important;
   border-color: var(--sand-line) !important;
 }
+/* The widget shows each class description as plain text in one paragraph, with
+   line breaks marking paragraphs and "•" bullet lines; keep those breaks. */
+.momo-embed .momo-schedule-item__description { white-space: pre-line; }
 /* Hide day columns that have no class items */
 .momo-embed .momo-schedule__weekly > div:not(:has(.momo-schedule-item)) {
   display: none;
@@ -470,6 +494,8 @@ h3 { font-size: 1.2rem; font-weight: 500; }
   flex-direction: column;
   gap: 0.2rem;
 }
+.faq-prices { display: flex; flex-wrap: wrap; gap: 0.75rem 3rem; }
+.faq-prices-heading { font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; }
 .faq-footer {
   margin-top: 2rem;
   color: var(--muted);

@@ -28,18 +28,27 @@ document.querySelectorAll('.class-toggle').forEach(btn => {
   });
 });
 
-// Venue map — two markers, both churches visible
+// Venue map — one marker per church, zoomed so all are visible
+const venues = [
+  { name: 'Morningside Parish Church', address: '2 Cluny Gardens, EH10 6BQ',
+    classes: 'Vinyasa Flow (Thu) · Beginners (Fri)', latlng: [55.9243, -3.2087] },
+  { name: 'Craiglockhart Parish Church', address: '1 Craiglockhart Drive North, EH14 1HS',
+    classes: 'Vinyasa Flow (Tue morning &amp; evening)', latlng: [55.9216, -3.2427] },
+  { name: 'Fairmilehead Parish Church', address: '1a Frogston Road West, EH10 7AA',
+    classes: 'Vinyasa Flow (Mon morning, Wed evening)', latlng: [55.9016, -3.2035] },
+];
 const mapEl = document.getElementById('venue-map');
 if (mapEl && typeof L !== 'undefined') {
-  const map = L.map('venue-map', { scrollWheelZoom: false }).setView([55.9217, -3.2107], 15);
+  const map = L.map('venue-map', { scrollWheelZoom: false });
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19
   }).addTo(map);
-  L.marker([55.9243, -3.2087]).addTo(map)
-    .bindPopup('<strong>Morningside Parish Church</strong><br>2 Cluny Gardens<br><em>Beginners Yoga &amp; Vinyasa Flow</em>');
-  L.marker([55.9191, -3.2126]).addTo(map)
-    .bindPopup('<strong>Greenbank Church</strong><br>Braidburn Terrace<br><em>Gentle Yoga</em>');
+  venues.forEach(v => {
+    L.marker(v.latlng).addTo(map)
+      .bindPopup(`<strong>${v.name}</strong><br>${v.address}<br><em>${v.classes}</em>`);
+  });
+  map.fitBounds(venues.map(v => v.latlng), { padding: [40, 40] });
 }
 
 // Footer year
